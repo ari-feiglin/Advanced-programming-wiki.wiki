@@ -2,9 +2,11 @@
 
 ### Generic Request Wrappers
 
-Generic Request Wrappers are simply functions which accept a request handler, a response object, and the status to send on completion of the request.
-The request handler in each case must return a Promise, since requests are handled asynchronously, and the wrapper simply gets the result of this promise and sends it via the response object.
-The Promise can also throw an error (reject), in which case the wrapper will send an error message to the client.
+Generic Request Wrappers are simply asynchronous functions which accept a request handler, a response object, and the status to send on completion of the request.
+A Generic Request Wrapper simply runs the request handler, and if the handler succeeds and returns a value, it sends that value back to the client.
+If the handler fails (throws an error), then that error is sent to the client.
+Errors are handled better when they are thrown as a `ServerError`, so in the case of an error in a model, throw a `ServerError` (see the page on models for more information).
+If the error is not a `ServerError`, the Generic Request Wrapper assumes the error originated as an internal error and sends a response with status 500.
 
 #### `genericReqWrapper`
 
